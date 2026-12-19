@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPulse — Subscriptions & Installments Tracker</title>
+  <style>
+    :root { --bg:#080E1A; --card:#131D31; --border:#1E2C45; --accent:#34D399; --text:#F8FAFC; --muted:#94A3B8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:960px; margin:0 auto; padding:48px 20px 80px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:56px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:20px; }
+    .brand img { width:40px; height:40px; border-radius:11px; }
+    .lang-btns { display:flex; gap:8px; }
+    .lang-btns button { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+    .lang-btns button.active { color:var(--accent); border-color:var(--accent); }
+    .hero { text-align:center; max-width:680px; margin:0 auto 56px; }
+    .pill { display:inline-block; background:rgba(16,185,129,0.14); color:var(--accent); padding:6px 14px; border-radius:99px; font-size:12px; font-weight:800; letter-spacing:.08em; margin-bottom:18px; }
+    h1 { font-size:44px; line-height:1.12; margin:0 0 18px; }
+    .sub { color:var(--muted); font-size:18px; line-height:1.6; margin:0 0 28px; }
+    .cta { display:inline-block; background:var(--accent); color:#080E1A; font-weight:800; padding:15px 28px; border-radius:14px; text-decoration:none; font-size:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:56px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; }
+    .card h3 { margin:0 0 8px; color:var(--accent); font-size:17px; }
+    .card p { margin:0; color:var(--muted); line-height:1.55; font-size:14px; }
+    footer { text-align:center; color:#64748B; font-size:13px; border-top:1px solid var(--border); padding-top:24px; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <img src="./assets/icon.png" alt="PayPulse" />
+        <span>PayPulse</span>
+      </div>
+      <div class="lang-btns">
+        <button onclick="setLang('kk')" id="btn-kk" class="active">KK</button>
+        <button onclick="setLang('ru')" id="btn-ru">RU</button>
+        <button onclick="setLang('en')" id="btn-en">EN</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="pill" id="pill">ANDROID · IOS · 100% PRIVATE</div>
+      <h1 id="headline">Жазылымдар мен бөліп төлеулер — бір жерде</h1>
+      <p class="sub" id="sub">Ұмытылған жазылымдар мен 0-0-12 бөліп төлеулерге артық ақша төлеме. Банк картасын байлау қажет емес.</p>
+      <a class="cta" href="#download" id="cta">Google Play-ден жүктеу</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="f1t">Бөліп төлеу + Жазылымдар</h3>
+        <p id="f1d">Kaspi/Halyk бөліп төлеулерінің қанша айы қалғанын және толық жабылатын күнін бақыла.</p>
+      </div>
+      <div class="card">
+        <h3 id="f2t">Үнемдеу симуляторы</h3>
+        <p id="f2d">Керек емес жазылымды өшіріп, айына және жылына қанша ақша үнемдейтініңді бірден көр.</p>
+      </div>
+      <div class="card">
+        <h3 id="f3t">Көп валюталы күнтізбе</h3>
+        <p id="f3d">KZT, USD, EUR, RUB автоматты конвертацияланады. Қай күні төлем шешілетінін алдын ала біл.</p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 PayPulse · <a href="./privacy-policy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    const copy = {
+      kk: {
+        headline: 'Жазылымдар мен бөліп төлеулер — бір жерде',
+        sub: 'Ұмытылған жазылымдар мен 0-0-12 бөліп төлеулерге артық ақша төлеме. Банк картасын байлау қажет емес.',
+        cta: 'Google Play-ден жүктеу',
+        f1t: 'Бөліп төлеу + Жазылымдар',
+        f1d: 'Kaspi/Halyk бөліп төлеулерінің қанша айы қалғанын және толық жабылатын күнін бақыла.',
+        f2t: 'Үнемдеу симуляторы',
+        f2d: 'Керек емес жазылымды өшіріп, айына және жылына қанша ақша үнемдейтініңді бірден көр.',
+        f3t: 'Көп валюталы күнтізбе',
+        f3d: 'KZT, USD, EUR, RUB автоматты конвертацияланады. Қай күні төлем шешілетінін алдын ала біл.',
+      },
+      ru: {
+        headline: 'Подписки и рассрочки под полным контролем',
+        sub: 'Хватит переплачивать за забытые сервисы и путаться в датах рассрочек. Без привязки банковских карт.',
+        cta: 'Скачать в Google Play',
+        f1t: 'Подписки + Рассрочки',
+        f1d: 'Отслеживайте остаток месяцев по рассрочкам 0-0-12 и точную дату полного закрытия.',
+        f2t: 'Симулятор экономии',
+        f2d: 'Отключайте лишние подписки и мгновенно видите экономию за месяц и за год.',
+        f3t: 'Мультивалютный календарь',
+        f3d: 'Автопересчёт KZT, USD, EUR, RUB. Видьте все предстоящие списания заранее.',
+      },
+      en: {
+        headline: 'Subscriptions & BNPL installments in one calm place',
+        sub: 'Stop losing money to forgotten subscriptions and installment plans. 100% private — no bank login required.',
+        cta: 'Get it on Google Play',
+        f1t: 'Subscriptions + Installments',
+        f1d: 'Track infinite renewals alongside finite 3/6/12/24-month BNPL payoff progress bars.',
+        f2t: 'What-If Savings Simulator',
+        f2d: 'Toggle off unused apps and see your exact monthly and yearly savings instantly.',
+        f3t: 'Multi-Currency Calendar',
+        f3d: 'Automatic KZT, USD, EUR, RUB, GBP, TRY conversion with a visual billing calendar.',
+      }
+    };
+    function setLang(l) {
+      const c = copy[l];
+      Object.keys(c).forEach(k => { const el = document.getElementById(k); if (el) el.textContent = c[k]; });
+      ['kk','ru','en'].forEach(x => document.getElementById('btn-'+x).classList.toggle('active', x===l));
+    }
+  </script>
+</body>
+</html>
